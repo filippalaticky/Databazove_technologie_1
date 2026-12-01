@@ -1,15 +1,5 @@
--- =====================================================================
--- 1nw_ingestion.sql  |  BRONZE vrstva  |  ELT Northwind (DBT)
--- Spusti v pgAdmin nad databázou northwind_dbt PRED príkazom dbt run.
--- =====================================================================
--- Databázu vytvor raz (pripojený k DB "postgres"):
---   CREATE DATABASE northwind_dbt;
-
 CREATE SCHEMA IF NOT EXISTS bronze;
 
--- ---------------------------------------------------------------------
--- Tabuľky (poradie stĺpcov = poradie stĺpcov v CSV)
--- ---------------------------------------------------------------------
 DROP TABLE IF EXISTS bronze.categories    CASCADE;
 DROP TABLE IF EXISTS bronze.customers     CASCADE;
 DROP TABLE IF EXISTS bronze.employees     CASCADE;
@@ -23,7 +13,7 @@ CREATE TABLE bronze.categories (
     category_id     INTEGER,
     category_name   VARCHAR(15),
     description     TEXT,
-    picture         TEXT            -- hex reťazec obrázka (0x...)
+    picture         TEXT            
 );
 
 CREATE TABLE bronze.customers (
@@ -99,7 +89,7 @@ CREATE TABLE bronze.orders (
     order_id          INTEGER,
     customer_id       CHAR(5),
     employee_id       INTEGER,
-    order_date        DATE,          -- v CSV "1996-07-04 00:00:00.000"
+    order_date        DATE,         
     required_date     DATE,
     shipped_date      DATE,
     ship_via          INTEGER,       -- = shipper_id
@@ -120,14 +110,6 @@ CREATE TABLE bronze.order_details (
     discount        NUMERIC(4,2)
 );
 
--- ---------------------------------------------------------------------
--- Import CSV príkazom COPY
--- !!! Uprav cestu C:/cesta/k/... na skutočnú cestu k priečinku ingestion/data.
---     (COPY číta súbor na strane DB servera; na Windows musí mať PostgreSQL
---     prístup k priečinku, inak použi v psql \copy alebo pgAdmin Import/Export.)
---     V psql sa dá namiesto COPY použiť \copy s rovnakými parametrami.
--- Prázdne hodnoty sú v CSV zapísané ako text NULL -> NULL 'NULL'.
--- ---------------------------------------------------------------------
 COPY bronze.categories    FROM 'C:/cesta/k/northwind_dbt/ingestion/data/categories.csv'    WITH (FORMAT csv, HEADER true, DELIMITER ',', NULL 'NULL', ENCODING 'UTF8');
 COPY bronze.customers     FROM 'C:/cesta/k/northwind_dbt/ingestion/data/customers.csv'     WITH (FORMAT csv, HEADER true, DELIMITER ',', NULL 'NULL', ENCODING 'UTF8');
 COPY bronze.employees     FROM 'C:/cesta/k/northwind_dbt/ingestion/data/employees.csv'     WITH (FORMAT csv, HEADER true, DELIMITER ',', NULL 'NULL', ENCODING 'UTF8');
