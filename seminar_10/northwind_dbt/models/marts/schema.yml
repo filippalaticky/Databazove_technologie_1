@@ -1,0 +1,82 @@
+version: 2
+
+# Testy nahrádzajú PK/FK obmedzenia (dbt tabuľky ich nemajú): dbt test
+models:
+  - name: fact_order
+    description: "Faktová tabuľka – položky objednávok"
+    columns:
+      - name: dim_date_date_id
+        tests:
+          - not_null
+          - relationships: { to: ref('dim_date'), field: date_id }
+      - name: dim_product_product_id
+        tests:
+          - not_null
+          - relationships: { to: ref('dim_product'), field: product_id }
+      - name: dim_shippers_shippers_id
+        tests:
+          - relationships: { to: ref('dim_shippers'), field: shippers_id }
+      - name: dim_employee_employee_id
+        tests:
+          - relationships: { to: ref('dim_employee'), field: employee_id }
+      - name: dim_customers_customers_id
+        tests:
+          - not_null
+          - relationships: { to: ref('dim_customers'), field: customers_id }
+
+  - name: dim_date
+    columns:
+      - name: date_id
+        tests: [unique, not_null]
+      - name: day
+        tests:
+          - relationships: { to: ref('sdim_day'), field: day_id }
+      - name: month
+        tests:
+          - relationships: { to: ref('sdim_month'), field: month_id }
+      - name: quarter
+        tests:
+          - relationships: { to: ref('sdim_quarter'), field: quarter_id }
+
+  - name: dim_product
+    columns:
+      - name: product_id
+        tests: [unique, not_null]
+      - name: sdim_category_category_id
+        tests:
+          - relationships: { to: ref('sdim_category'), field: category_id }
+      - name: sdim_city_supplier_id
+        tests:
+          - relationships: { to: ref('sdim_supplier_city'), field: supplier_id }
+      - name: sdim_country_supplier_id
+        tests:
+          - relationships: { to: ref('sdim_supplier_country'), field: supplier_id }
+      - name: sdim_adress_supplier_id
+        tests:
+          - relationships: { to: ref('sdim_supplier_adress'), field: supplier_id }
+
+  - name: dim_customers
+    columns:
+      - name: customers_id
+        tests: [unique, not_null]
+      - name: customer_code
+        tests: [unique, not_null]
+      - name: sdim_city_city_id
+        tests:
+          - relationships: { to: ref('sdim_city'), field: city_id }
+      - name: sdim_country_country_id
+        tests:
+          - relationships: { to: ref('sdim_country'), field: country_id }
+      - name: sdim_adress_adress_id
+        tests:
+          - relationships: { to: ref('sdim_adress'), field: adress_id }
+
+  - name: dim_shippers
+    columns:
+      - name: shippers_id
+        tests: [unique, not_null]
+
+  - name: dim_employee
+    columns:
+      - name: employee_id
+        tests: [unique, not_null]
