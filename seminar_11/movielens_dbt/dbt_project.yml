@@ -5,7 +5,9 @@ config-version: 2
 profile: "movielens_dbt"
 
 model-paths: ["models"]
-macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+test-paths: ["tests"]
+
 target-path: "target"
 clean-targets: ["target", "dbt_packages"]
 
@@ -14,3 +16,6 @@ models:
     staging:            # SILVER vrstva
       +schema: silver
       +materialized: view
+    marts:              # GOLD vrstva (hviezdicová schéma)
+      +schema: gold
+      +materialized: table
