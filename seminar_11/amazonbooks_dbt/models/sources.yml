@@ -1,0 +1,12 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Surové dáta AmazonBooks načítané z CSV cez \\copy (ingestion/1_ingestion.sql)"
+    schema: bronze
+    tables:
+      - name: users
+      - name: occupations
+      - name: education_levels
+      - name: books
+      - name: ratings

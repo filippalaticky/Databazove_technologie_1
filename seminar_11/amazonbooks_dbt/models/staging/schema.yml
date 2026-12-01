@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: stg_users
+    columns:
+      - name: user_id
+        tests: [unique, not_null]
+      - name: occupation_id
+        tests:
+          - relationships: { to: ref('stg_occupations'), field: occupation_id }
+      - name: education_id
+        tests:
+          - relationships: { to: ref('stg_education_levels'), field: education_id }
+  - name: stg_books
+    columns:
+      - name: isbn
+        tests: [unique, not_null]
+  - name: stg_ratings
+    columns:
+      - name: isbn
+        tests:
+          - not_null
+          - relationships: { to: ref('stg_books'), field: isbn }
+      - name: user_id
+        tests:
+          - relationships: { to: ref('stg_users'), field: user_id }
+      - name: rating
+        tests:
+          - accepted_values: { values: [1, 2, 3, 4, 5], quote: false }
+  - name: stg_occupations
+    columns:
+      - name: occupation_id
+        tests: [unique, not_null]
+  - name: stg_education_levels
+    columns:
+      - name: education_id
+        tests: [unique, not_null]
