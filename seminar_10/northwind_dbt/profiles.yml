@@ -1,5 +1,4 @@
-# Pripojenie k databáze northwind_dbt – uprav user/password podľa seba.
-# dbt tento súbor nájde, ak ho spúšťaš z priečinka projektu.
+
 northwind_dbt:
   target: dev
   outputs:
