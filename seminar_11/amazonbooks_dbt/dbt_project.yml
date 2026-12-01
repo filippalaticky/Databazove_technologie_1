@@ -1,0 +1,27 @@
+name: "amazonbooks_dbt"
+version: "1.0.0"
+config-version: 2
+
+profile: "amazonbooks_dbt"
+
+model-paths: ["models"]
+snapshot-paths: ["snapshots"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+# pred každým behom vytvorí pomocnú funkciu na opravu kódovania textov
+on-run-start:
+  - "{{ create_fix_encoding_function() }}"
+
+models:
+  amazonbooks_dbt:
+    staging:            # SILVER – čistenie, pretypovanie
+      +schema: silver
+      +materialized: table
+    marts:              # GOLD – dimenzie a fakt (star schema)
+      +schema: gold
+      +materialized: table
+    reporting:          # agregácie pre vizualizácie
+      +schema: reporting
+      +materialized: view
