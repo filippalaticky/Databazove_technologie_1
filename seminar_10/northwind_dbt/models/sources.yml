@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: "Surové dáta Northwind načítané z CSV (ingestion/1nw_ingestion.sql)"
+    schema: bronze
+    tables:
+      - name: categories
+      - name: customers
+      - name: employees
+      - name: suppliers
+      - name: shippers
+      - name: products
+      - name: orders
+      - name: order_details
