@@ -1,3 +1,5 @@
+-- 1_ingestion.sql  |  BRONZE vrstva  |  MovieLens
+
 CREATE SCHEMA IF NOT EXISTS bronze;
 
 DROP TABLE IF EXISTS bronze.age_group     CASCADE;

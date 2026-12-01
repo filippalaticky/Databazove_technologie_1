@@ -1,4 +1,4 @@
-
+# Pripojenie k PostgreSQL – uprav user/password podľa seba.
 movielens_dbt:
   target: dev
   outputs:
@@ -9,5 +9,5 @@ movielens_dbt:
       user: postgres
       password: postgres
       dbname: movielens
-      schema: public
+      schema: dbt
       threads: 4
